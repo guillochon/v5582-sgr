@@ -15,7 +15,7 @@ extern "C" __global__ void flux(const float* __restrict__ H, const float* __rest
     int a = blockIdx.x*blockDim.x + threadIdx.x, b = blockIdx.y*blockDim.y + threadIdx.y; if (a >= nlat || b >= nlon) return; int o = b*nlat + a; F[o] = 0.f/0.f; E[o] = F[o];
     float cl = cosf(lat[a]), n0 = cl*cosf(lon[b]), n1 = cl*sinf(lon[b]), n2 = sinf(lat[a]), z = B[6]*n0 + B[7]*n1 + B[8]*n2; if (z < .5f) return;
     float u = ((B[0]*n0 + B[1]*n1 + B[2]*n2)/z - .24f)/.2f, v = (B[3]*n0 + B[4]*n1 + B[5]*n2)/z/.2f, px = 0, py = 0, xi = 1; int k = 0;
-    if (u < -.95f || u > .45f || fabsf(v) > .9f) return;
+    if (u < -.95f || u > 1.03f || fabsf(v) > .9f) return;
     for (int i = 0; i <= 5; i++) { float yj = xi; for (int j = 0; j <= 5 - i; j++) { px += c[2*k]*yj; py += c[2*k+1]*yj; yj *= v; k++; } xi *= u; }
     px -= x0; py -= y0; int ix = (int)rintf(px), iy = (int)rintf(py); if (ix < 3 || iy < 3 || ix > nx - 4 || iy > ny - 4) return;
     float gx[7], gy[7], q = .70710678f/sk; for (int i = 0; i < 7; i++) { float d = ix + i - 3 - px, e = iy + i - 3 - py; gx[i] = .5f*(erff((d + .5f)*q) - erff((d - .5f)*q)); gy[i] = .5f*(erff((e + .5f)*q) - erff((e - .5f)*q)); }
@@ -50,8 +50,8 @@ def mask(H, box, sol):
     for u, v, V in b.small_bodies(vmax=13.).values():
         if V[0] > 50: continue
         for n in np.flatnonzero(np.isfinite(u)): X = xy(b.coef[n], u[n:n+1], v[n:n+1])[0]; r = 8 if V[n] < 11 else 5; H[n][(x - X[0])**2 + (y - X[1])**2 < r*r] = 1e9
-def day_map(cur, sol, near):
-    """cur: (names, box, frames) of the day, sol: its solutions, near: the same for the days beside it (or None).  None if fewer than MINF frames are solved; Failed if there are enough but no node got a value"""
+def day_map(cur, sol, near, el=(3., 17.)):
+    """cur: (names, box, frames) of the day, sol: its solutions, near: the same for the days beside it (or None), el: range of distances from the Sun (deg).  None if fewer than MINF frames are solved; Failed if there are enough but no node got a value"""
     import cupy as cp
     sol = days.facing(sol); names, box, D = cur; k = [i for i, n in enumerate(names) if n in sol]; s = [sol[names[i]] for i in k]
     if len(k) < MINF: return None
@@ -63,7 +63,7 @@ def day_map(cur, sol, near):
     med = cp.empty((ny, nx), cp.float32)
     for y in range(0, ny, 64): q = cp.sort(cp.concatenate([a[:, y:y+64] for a in Q]), 0); c = cp.isfinite(q).sum(0); med[y:y+64] = cp.take_along_axis(q, cp.maximum(c - 1, 0)[None]//2, 0)[0]
     H -= med; bg = cp.maximum(med, 1000); background(H, bg); mask(H, box, s)
-    B = np.array([geom.basis(q["S"], q["side"]) for q in s]); lonS = np.degrees(np.unwrap(np.arctan2(B[:, 2, 1], B[:, 2, 0]))); side = int(s[0]["side"]); el = (3., 17.)
+    B = np.array([geom.basis(q["S"], q["side"]) for q in s]); lonS = np.degrees(np.unwrap(np.arctan2(B[:, 2, 1], B[:, 2, 0]))); side = int(s[0]["side"])
     lo, hi = (lonS.min() + el[0], lonS.max() + el[1]) if side > 0 else (lonS.min() - el[1], lonS.max() - el[0]); c0 = int(lo/days.STEP); nc = int((hi - lo)/days.STEP) + 1
     lon, lat = cp.asarray(np.radians((c0 + np.arange(nc))*days.STEP), cp.float32), cp.asarray(np.radians(days.LAT), cp.float32); F = cp.empty((len(s), nc, days.NLAT), cp.float32); E = cp.empty_like(F); kr = kernel(); grid = (-(-days.NLAT//16), -(-nc//16)); bg = bg/GAIN
     for n, q in enumerate(s): kr(grid, (16, 16), (H[n], bg, np.int32(nx), np.int32(ny), np.float32(box[0]), np.float32(box[2]), cp.asarray(q["coef"], cp.float32), cp.asarray(B[n], cp.float32), lon, lat, np.int32(nc), np.int32(days.NLAT), np.float32(SK), F[n], E[n]))

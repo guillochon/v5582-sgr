@@ -90,5 +90,7 @@ include = [
 "research/data/cutouts.npz" = "research/data/cutouts.npz"
 "research/data/ground.csv" = "research/data/ground.csv"
 "research/data/ogle_V5582_Sgr.dat" = "research/data/ogle_V5582_Sgr.dat"
+"research/data/rebrightening.csv" = "research/data/rebrightening.csv"
+"research/data/rebrightening_controls.csv" = "research/data/rebrightening_controls.csv"
 "research/data/stereo_a.csv" = "research/data/stereo_a.csv"
 "research/data/stereo_b.csv" = "research/data/stereo_b.csv"
