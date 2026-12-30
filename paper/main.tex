@@ -1,0 +1,142 @@
+%% v5582-sgr: STEREO Observations of the Nova V5582 Sagittarii Two Weeks before Its Discovery
+%% AAS Journals (ApJ, ApJL, ApJS, AJ, PSJ, RNAAS): AASTeX 7.0.1, aastex701.cls.
+%% One source, two typesettings, each built by a three-line wrapper that sets \papermode:
+%%   submit.tex   -> submit.pdf    single column, easy to referee and to read on screen
+%%   preprint.tex -> preprint.pdf  two columns, close to the published article; this goes to arXiv
+%% Build both:  cd paper && latexmk -pdf
+%% arXiv:       python util/arxiv_zip.py
+\providecommand{\papermode}{submit}
+\newif\iftwocol
+\def\pmpreprint{preprint}\edef\pmgiven{\papermode}
+\ifx\pmpreprint\pmgiven \twocoltrue \fi
+\iftwocol
+  \documentclass[twocolumn]{aastex701}
+\else
+  \documentclass{aastex701}
+\fi
+
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{booktabs}
+
+% Paper-wide macros, the ADS journal abbreviations, and the theorem environments.
+\input{macros}
+
+% Keep short inline math on one line in the single-column layout. A long formula that
+% must break is wrapped as {\relpenalty=200 $...$}. Two columns keep TeX's defaults.
+\iftwocol
+  \emergencystretch=3em
+\else
+  \relpenalty=10000
+  \binoppenalty=10000
+  \emergencystretch=1em
+\fi
+
+\shorttitle{STEREO Observations of V5582 Sgr}
+\shortauthors{Guillochon}
+
+\begin{document}
+
+\title{STEREO Observations of the Nova V5582 Sagittarii Two Weeks before Its Discovery}
+
+\author{James Guillochon}
+\affiliation{Independent Researcher}
+\email{guillochon@gmail.com}
+
+% The abstract is primitive TeX on purpose: arXiv and the journal take it as pasted text.
+\begin{abstract}
+The peak brightness and the decline rate of a nova are keys to its physics, but both are wrong if the nova is discovered during a later flare instead of its first maximum. We show that this happened to V5582 Sagittarii (Nova Sagittarii 2009 No. 2), which was found on 2009 February 23.95 UT, after it had emerged from behind the Sun. The Heliospheric Imagers of STEREO-B, built to watch solar eruptions, recorded the nova on February 7 to 18, up to 13 days before the earliest observation reported so far. It was already fading, by about 1 mag in 11 days. An archival ASAS-3 measurement of $V = 12.1$ on February 8.4 confirms the detection. The first ground-based observations, on February 20.9 and 25.8, are 1.0 to 1.9 mag brighter than the last STEREO measurements. The nova was therefore discovered during a rebrightening, and its first maximum went unreported. The peak magnitude listed in a recent catalog matches the rebrightening. STEREO-A saw nothing brighter than about magnitude 13 on 2008 October 23 to 28, so the eruption began 16 to 118 days before the discovery. With another brightening in late March, V5582 Sgr is a nova that flared repeatedly early in its decline. Archival images from solar observatories can reveal such hidden histories, and can test how many other novae were not caught at their true peak.
+\end{abstract}
+
+\keywords{Classical novae --- Cataclysmic variable stars --- Light curves --- Space telescopes --- Transient sources}
+
+%% ---- BODY ----
+
+\section{Introduction}
+\label{sec:intro}
+
+The early light curve of a nova is easily missed when the eruption happens near the Sun in the sky. Cameras in space that watch the surroundings of the Sun can fill this gap. The Solar Mass Ejection Imager (SMEI) recorded light curves of 13 novae \citep{Hounsell2010, Hounsell2016}. Two of them, V598~Pup and KT~Eri, had been discovered only weeks or months after their maximum. The Heliospheric Imagers (HI) of the STEREO mission \citep{Kaiser2008, Howard2008, Eyles2009} recorded the rise and the maximum of V5583~Sgr \citep{Holdsworth2014} and V5589~Sgr \citep{Eyres2017, Thompson2017}.
+
+V5582~Sgr (Nova Sagittarii 2009 No.~2) was discovered at magnitude 11.5 on images taken on 2009 February 23.95 \citep{Sun2009}. All dates in this paper are UT. The earliest observation in the discovery circular was made on February 20.855 by K.~Nishiyama and F.~Kabashima, at magnitude 10.9 without a filter \citep{Nishiyama2009}. Images taken by the discoverers until 2008 October 3 do not show the nova. A spectrum taken on 2009 May 26.7 showed a classical nova well past maximum, with strong Balmer, [\ion{O}{3}], [\ion{N}{2}] and \ion{He}{1} lines \citep{Kinugasa2009}. \citet{Mroz2015} identified the progenitor at $I = 19.43$, found a period of 0.156604~d, and noted that the nova was still 1.5~mag brighter than its progenitor in 2013. The catalog of \citet{Schaefer2022} lists a peak of $V = 10.90 \pm 0.30$, a time of 90~d to decline by 3~mag, and an absolute peak magnitude of $-5.75$.
+
+We searched the images of the inner imagers (HI-1) of both spacecraft for novae that had escaped notice. The search found no unknown nova, but it showed V5582~Sgr well before its discovery. A search of full texts in the Astrophysics Data System found no earlier study of this nova with STEREO or SMEI.
+
+\section{Data and Measurements}
+\label{sec:data}
+
+HI-1 takes images of a field 20$^\circ$ wide that starts about 4$^\circ$ from the Sun, with pixels of $70''$ and a cadence of 40~min \citep{Eyles2009}. The nova has an ecliptic latitude of $+3.3^\circ$ and crosses the field once per orbit of the spacecraft, about every 388~d for STEREO-B. Seven such passes were recorded between 2007 and 2014.
+
+We combined the images of each day, usually 36, into one map of flux on a grid that is fixed on the sky and has a spacing of $0.02^\circ$. Before that we subtracted from each image the median of every detector pixel over three days and a smooth background. Our copies of the images are cropped at about 16$^\circ$ from the Sun, so the nova leaves our data on 2009 February 18, about a week before it left the full HI-1 field.
+
+The images of neighboring stars overlap at the position of the nova. We therefore subtracted the median map of the six other passes at the same distance from the Sun (Figure~\ref{fig:images}) and fitted a stellar image on a sloping background to $7 \times 7$ grid nodes. As the $1\sigma$ uncertainty we took the larger of two empirical values: the scatter of the same measurement in the six other passes, and its scatter at 40 nearby positions on the same day.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/images.pdf}
+\caption{STEREO-B images at the position of V5582~Sgr (orange marks), in ecliptic coordinates. Left: mean of 2009 February 7 to 13. Middle: the median of the six other orbits. Right: the difference, on an expanded scale. The new source is a single stellar image at the cataloged position. The residual at the lower right belongs to a bright star.}
+\label{fig:images}
+\end{figure}
+
+\subsection{Magnitude scale}
+\label{sec:scale}
+
+The main passband of HI-1B covers 600--750~nm, with contributions at shorter and longer wavelengths \citep{Bewsher2010, Eyres2017}. We give magnitudes $m_{\rm HI} = 20.56 - 2.5 \log_{10} F$, where $F$ is the flux in our maps. We compared 141 isolated stars within about 6$^\circ$ of the nova with $V$ magnitudes derived from Gaia photometry \citep{Riello2021, Gaia2023}. The comparison gives
+\begin{equation}
+m_{\rm HI} - V = -0.54\,\left[(G_{\rm BP} - G_{\rm RP}) - 0.94\right]
+\label{eq:color}
+\end{equation}
+for colors below 2, with a scatter of about 0.1~mag. Thus a red source is brighter in $m_{\rm HI}$ than in $V$. With the Gaia relations for the Cousins $R$ band, $m_{\rm HI} - R = 0.4$ to 0.5 for stars of any color between 0 and 3.
+
+\subsection{Ground-based data}
+\label{sec:ground}
+
+We took magnitudes from the discovery circular \citep{Sun2009, Nishiyama2009} and $I$-band photometry for 2010 to 2013 from the OGLE archive \citep{Mroz2015}. The ASAS-3 archive \citep{Pojmanski2002} holds one more early measurement, $V = 12.08$ on February 8.39 from an image of the best quality grade. We do not use its later magnitudes, because a star of $V \approx 12.9$ only $36''$ away contaminates them as the nova fades.
+
+\section{Results}
+\label{sec:results}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/lightcurve.pdf}
+\caption{Light curve of V5582~Sgr. Left: February and March 2009. Blue circles are daily means from STEREO-B with $1\sigma$ uncertainties (open circle: excess below $2\sigma$), and the dashed line is the linear fit. The other symbols are ground-based magnitudes in the systems given in the legend. The scales differ by up to about 1~mag for a red object (Section~\ref{sec:scale}). Right: the whole eruption, with $3\sigma$ limits from STEREO-A in 2008 October, the OGLE photometry, and the brightness of the progenitor \citep{Mroz2015}.}
+\label{fig:lc}
+\end{figure*}
+
+STEREO-B detected the nova from February 7 to 18 (Table~\ref{tab:lc} and Figure~\ref{fig:lc}). The excess is above $3.5\sigma$ on 11 of the 12 days, and it is centered within 0.05~pixels of the cataloged position. The weighted mean excess of the 12 days is 2645 flux units. The same average is at most 69 in the six other passes, and at most 1459 in 280 measurements at the 40 nearby positions in all passes.
+
+The nova was brightest on February 7, the first day on which we can measure it, at $m_{\rm HI} = 11.23^{+0.16}_{-0.14}$. A linear decline with a rate of $0.124 \pm 0.017$~mag~d$^{-1}$ fits all 12 days ($\chi^2 = 8.5$ for 10 degrees of freedom). The mean of February 14 to 18 is $m_{\rm HI} = 12.28 \pm 0.10$. The maximum therefore occurred on or before February 7.
+
+\input{table}
+
+The ASAS-3 measurement falls 2.8~hr before the middle of the STEREO-B observations of February 8 and confirms the nova independently. It is $0.79 \pm 0.13$~mag fainter in $V$ than $m_{\rm HI}$. By Equation~(\ref{eq:color}), a star would need $G_{\rm BP} - G_{\rm RP} \approx 2.4$ to show this difference. Interstellar reddening and H$\alpha$ emission, which lies in the HI-1 passband but not in $V$, both act in this direction. Our data cannot separate them.
+
+STEREO-A passed the same position in 2008 October. On each day from October 23 to 28 it shows no source brighter than $m_{\rm HI} = 12.9$ to 13.3 ($3\sigma$). The eruption thus began between 2008 October 28 and 2009 February~7.
+
+\section{Discussion}
+\label{sec:discussion}
+
+The nova was fading for at least 11~d before the first ground-based observation in the discovery circular, which was brighter than the last STEREO measurements. Magnitudes from unfiltered images are usually tied to $V$ or to $R$ magnitudes of the comparison stars. On these two assumptions, the measurements of Nishiyama and Kabashima correspond to $m_{\rm HI} = 10.9$ to 11.3 on February 20.9 and 10.4 to 10.8 on February 25.8. Compared with the mean of February 14 to 18, the nova had brightened by 1.0 to 1.4~mag and by 1.5 to 1.9~mag. These conversions assume the spectrum of a star, but an error of more than 1~mag would be needed to remove the rise.
+
+The nova was thus discovered in a second brightening. The magnitudes of the discoverers show another one, from 13.1 on March 7.0 to 11.6 on March 22.9. Between these dates others also found it faint, at 12.2 ($R$) on March 13.4 and 13.2 (unfiltered) on March 14.9 \citep{Nishiyama2009}. The nova therefore had at least three bright phases within about 45~d.
+
+\citet{Strope2010} put novae with such flares, more than half a magnitude above a smooth decline, into their class J. In some of these novae the flares continue until the nova has faded by about 3~mag, and in slow novae they last for about 100~d \citep{Tanaka2011}. \citet{Mroz2015} assigned V5582~Sgr to class P because of a plateau in early 2011, and they inferred a slow decline because the nova was still fading in 2010.
+
+The STEREO detection changes the cataloged properties of V5582~Sgr. Times measured from the discovery are too short by 16 to 118~d. \citet{Schaefer2022} lists a peak magnitude as a limit where the true maximum was not observed, but gives $10.90 \pm 0.30$ for V5582~Sgr as a measured peak. This value equals the first ground-based magnitude, measured in the rebrightening. The peak should be treated as unknown, and with it the decline time and the absolute magnitude, which is 1.7~mag fainter than the mean of that catalog. V598~Pup and KT~Eri were discovered during their decline \citep{Hounsell2010}; V5582~Sgr shows that a flare can also pass for the maximum. Solar imagers can test whether this is true of other novae. The full HI-1B images of February 19 to 26, which we did not analyze, should show the rise of the second brightening itself.
+
+\section{Conclusions}
+\label{sec:conclusions}
+
+V5582~Sgr reached its first maximum, which nobody reported, on or before 2009 February 7. It faded by about 1~mag until February 18 and was discovered after it had brightened again by 1 to 2~mag. Its cataloged peak describes this rebrightening.
+
+\begin{acknowledgments}
+We thank the STEREO/SECCHI, ASAS, OGLE and Gaia teams for their public data. This work used the NASA Astrophysics Data System. The code and text were prepared with Claude (Anthropic) under the author's direction. The code, measurements and search results are available at \url{https://github.com/guillochon/v5582-sgr}.
+\end{acknowledgments}
+
+\facilities{STEREO (SECCHI/HI-1), ASAS, OGLE, Gaia}
+
+%% ---- END BODY ----
+
+\bibliographystyle{aasjournalv7}
+\bibliography{references}
+
+\end{document}
